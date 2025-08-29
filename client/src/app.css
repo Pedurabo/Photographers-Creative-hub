@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Galaxy UI Styles */
+:root {
+  --galaxy-primary: #4a90e2;
+  --galaxy-secondary: #7b68ee;
+  --galaxy-accent: #00d4ff;
+  --galaxy-dark: #0a0a1a;
+  --galaxy-darker: #000011;
+  --galaxy-light: #1a1a2e;
+  --galaxy-glow: #00d4ff;
+  --galaxy-text: #ffffff;
+  --galaxy-text-dim: #b8c5d6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--galaxy-dark);
+  color: var(--galaxy-text);
+  overflow-x: hidden;
+}
+
+/* Galaxy Background Animation */
+.galaxy-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    radial-gradient(2px 2px at 20px 30px, #4a90e2, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(123, 104, 238, 0.8), transparent),
+    radial-gradient(1px 1px at 90px 40px, #00d4ff, transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(74, 144, 226, 0.6), transparent),
+    radial-gradient(2px 2px at 160px 30px, #7b68ee, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: galaxy-move 20s linear infinite;
+  z-index: -1;
+}
+
+/* Galaxy-style UI Elements */
+.galaxy-panel {
+  background: linear-gradient(135deg, rgba(74,144,226,0.1) 0%, rgba(10,10,26,0.95) 100%);
+  border: 1px solid var(--galaxy-primary);
+  border-radius: 12px;
+  box-shadow: 
+    0 0 20px rgba(74,144,226,0.3),
+    inset 0 0 20px rgba(74,144,226,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.galaxy-button {
+  background: linear-gradient(45deg, var(--galaxy-primary), var(--galaxy-secondary));
+  border: none;
+  border-radius: 8px;
+  color: var(--galaxy-text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.galaxy-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.galaxy-button:hover::before {
+  left: 100%;
+}
+
+.galaxy-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(74,144,226,0.4);
+}
+
+.galaxy-input {
+  background: rgba(0,0,0,0.8);
+  border: 1px solid var(--galaxy-primary);
+  border-radius: 4px;
+  color: var(--galaxy-primary);
+  font-family: 'Inter', sans-serif;
+  padding: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.galaxy-input:focus {
+  border-color: var(--galaxy-secondary);
+  box-shadow: 0 0 15px rgba(0,102,255,0.5);
+}
